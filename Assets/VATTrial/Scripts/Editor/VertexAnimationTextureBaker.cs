@@ -1,4 +1,4 @@
-// Assets/Editor/VertexAnimationTextureBaker.cs
+ï»¿// Assets/Editor/VertexAnimationTextureBaker.cs
 // + Export reference mesh asset baked at t=0
 
 using System;
@@ -207,6 +207,12 @@ public class VertexAnimationTextureBaker : EditorWindow
             DestroyImmediate(mesh);
             return;
         }
+        Vector2[] uv1 = new Vector2[mesh.vertexCount];
+        for(int i=0;i < uv1.Length; i++)
+        {
+            uv1[i] = new Vector2(i, 0); // vertex index in x, dummy in y
+        }
+        mesh.SetUVs(1, uv1); // UV1ã«é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’å…¥ã‚Œã¦ãŠãï¼ˆVATå†ç”Ÿæ™‚ã®å‚ç…§ç”¨ï¼‰
 
         // Create .asset in the output folder (unique path)
         string assetPath = Path.Combine(outFolderPath, $"{baseName}.asset").Replace("\\", "/");
@@ -386,13 +392,13 @@ public class VertexAnimationTextureBaker : EditorWindow
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.filterMode = FilterMode.Point;
 
-            // š‚±‚ê‚ªŠÌFNPOT‚ðƒŠƒTƒCƒY‚µ‚È‚¢
+            // â˜…ã“ã‚ŒãŒè‚ï¼šNPOTã‚’ãƒªã‚µã‚¤ã‚ºã—ãªã„
             importer.npotScale = TextureImporterNPOTScale.None;
 
-            // ”O‚Ì‚½‚ßFÅ‘åƒTƒCƒY‚Å’×‚³‚È‚¢i988‚Í—]—T‚¾‚¯‚ÇŠÂ‹«·‘Îôj
+            // å¿µã®ãŸã‚ï¼šæœ€å¤§ã‚µã‚¤ã‚ºã§æ½°ã•ãªã„ï¼ˆ988ã¯ä½™è£•ã ã‘ã©ç’°å¢ƒå·®å¯¾ç­–ï¼‰
             importer.maxTextureSize = 2048;
 
-            // ‰Â”\‚È‚ç–³ˆ³kiÀ•WƒeƒNƒXƒ`ƒƒ‚È‚Ì‚Åd—vj
+            // å¯èƒ½ãªã‚‰ç„¡åœ§ç¸®ï¼ˆåº§æ¨™ãƒ†ã‚¯ã‚¹ãƒãƒ£ãªã®ã§é‡è¦ï¼‰
             importer.textureCompression = TextureImporterCompression.Uncompressed;
 
             importer.SaveAndReimport();
@@ -424,7 +430,7 @@ public class VertexAnimationTextureBaker : EditorWindow
 
     private static string GetRelativePath(Transform root, Transform target)
     {
-        // root ‚©‚ç target ‚Ü‚Å‚Ì "Child/GrandChild/..." ƒpƒX‚ðì‚é
+        // root ã‹ã‚‰ target ã¾ã§ã® "Child/GrandChild/..." ãƒ‘ã‚¹ã‚’ä½œã‚‹
         var sb = new System.Text.StringBuilder();
         Transform t = target;
         while (t != null && t != root)
