@@ -4,7 +4,6 @@ void SimpleVAT_float(
     float2 uv1, // .x に頂点インデックスが入っている
     Texture2D positionMap,
     Texture2D normalMap,
-    float totalFrame,
     float currentFrame,
     out float3 outPosition,
     out float3 outNormal
